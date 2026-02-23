@@ -1,0 +1,10 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e81]:
+      - generic [ref=e85]: 🔮
+      - generic [ref=e86]:
+        - heading "사주 명식을 분석하고 있습니다..." [level=3] [ref=e87]
+        - paragraph [ref=e88]: 당신의 생년월일시 속에 숨겨진 우주의 원리를 탐색중입니다.
+  - button "Open Next.js Dev Tools" [ref=e76] [cursor=pointer]:
+    - img [ref=e77]
+  - alert [ref=e80]

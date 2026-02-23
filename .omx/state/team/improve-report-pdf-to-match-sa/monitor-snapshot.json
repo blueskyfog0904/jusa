@@ -1,0 +1,38 @@
+{
+  "taskStatusById": {
+    "1": "completed",
+    "2": "completed",
+    "3": "completed",
+    "4": "completed",
+    "5": "completed"
+  },
+  "workerAliveByName": {
+    "worker-1": true,
+    "worker-2": true,
+    "worker-3": true,
+    "worker-4": true,
+    "worker-5": true
+  },
+  "workerStateByName": {
+    "worker-1": "unknown",
+    "worker-2": "unknown",
+    "worker-3": "unknown",
+    "worker-4": "unknown",
+    "worker-5": "unknown"
+  },
+  "workerTurnCountByName": {
+    "worker-1": 1,
+    "worker-2": 2,
+    "worker-3": 1,
+    "worker-4": 1,
+    "worker-5": 1
+  },
+  "workerTaskIdByName": {
+    "worker-1": "",
+    "worker-2": "",
+    "worker-3": "",
+    "worker-4": "",
+    "worker-5": ""
+  },
+  "mailboxNotifiedByMessageId": {}
+}

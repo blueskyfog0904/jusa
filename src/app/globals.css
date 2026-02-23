@@ -1,0 +1,493 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   Global Design System - 프리미엄 보고서 테마
+   ======================================== */
+
+/* === 1. CSS 변수 (Root Variables) === */
+:root {
+  /* 배경 색상 */
+  --bg-main: #F9FAFB;          /* 미색 배경 */
+  --bg-card: #FFFFFF;          /* 카드/컨텐츠 배경 */
+  --bg-muted: #F3F4F6;         /* 음영 배경 */
+  --bg-accent: #FEF3C7;        /* 강조 배경 (황금색 계열) */
+  
+  /* 텍스트 색상 */
+  --text-primary: #1F2937;     /* 기본 본문 (짙은 회색) */
+  --text-secondary: #6B7280;   /* 보조 텍스트 */
+  --text-muted: #9CA3AF;       /* 흐린 텍스트 */
+  --text-heading: #111827;     /* 제목 (거의 검정) */
+  
+  /* 테두리/구분선 */
+  --border-light: #E5E7EB;     /* 기본 테두리 */
+  --border-dark: #1F2937;      /* 굵은 구분선 */
+  --border-accent: #D4A853;    /* 포인트 테두리 */
+  
+  /* 오행 색상 (포인트 컬러) */
+  --color-wood: #059669;       /* 목 - 에메랄드 */
+  --color-fire: #DC2626;       /* 화 - 레드 */
+  --color-earth: #CA8A04;      /* 토 - 황토색 */
+  --color-metal: #475569;      /* 금 - 슬레이트 */
+  --color-water: #2563EB;      /* 수 - 블루 */
+  
+  /* 그림자 */
+  --shadow-paper: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-paper-md: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
+  --shadow-paper-lg: 0 10px 15px rgba(0, 0, 0, 0.05), 0 4px 6px rgba(0, 0, 0, 0.02);
+  
+  /* 폰트 */
+  --font-serif: 'Noto Serif KR', Georgia, serif;
+  --font-sans: 'Pretendard', 'Noto Sans KR', system-ui, sans-serif;
+}
+
+/* === 2. Reset CSS === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* === 3. 기본 Body 스타일 === */
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* === 4. 글로벌 타이포그래피 === */
+
+/* 제목 (명조체) */
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  color: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 0.75em;
+}
+
+h1 {
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+h4, h5, h6 {
+  font-family: var(--font-sans);
+  color: var(--text-heading);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* 본문 (고딕체) */
+p {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  line-height: 1.7;
+  margin-bottom: 1em;
+}
+
+/* 보조 텍스트 */
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* 강조 텍스트 */
+strong, b {
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+/* 링크 */
+a {
+  color: var(--color-water);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--color-fire);
+}
+
+/* === 5. 보고서 레이아웃 컴포넌트 === */
+
+/* 메인 보고서 컨테이너 */
+.report-container {
+  max-width: 48rem;  /* max-w-3xl */
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* 보고서 카드 */
+.report-card {
+  background: var(--bg-card);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-paper-md);
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* 섹션 구분 */
+.report-section {
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.report-section:last-child {
+  border-bottom: none;
+}
+
+.report-page-shell {
+  width: 210mm;
+  max-width: 210mm;
+  min-width: 210mm;
+  height: 297mm;
+  max-height: 297mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* 제목 + 굵은 상단 라인 */
+.section-header {
+  border-top: 3px solid var(--border-dark);
+  padding-top: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.section-header h2 {
+  margin-bottom: 0.5rem;
+}
+
+.section-header p {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/* === 6. 구분선 스타일 === */
+
+/* 굵은 구분선 (주요 섹션) */
+.divider-thick {
+  border: none;
+  border-top: 2px solid var(--border-dark);
+  margin: 2rem 0;
+}
+
+/* 얇은 구분선 (서브 섹션) */
+.divider-thin {
+  border: none;
+  border-top: 1px solid var(--border-light);
+  margin: 1.5rem 0;
+}
+
+/* === 7. 오행 색상 유틸리티 === */
+
+.text-wood { color: var(--color-wood); }
+.text-fire { color: var(--color-fire); }
+.text-earth { color: var(--color-earth); }
+.text-metal { color: var(--color-metal); }
+.text-water { color: var(--color-water); }
+
+.bg-wood { background-color: var(--color-wood); }
+.bg-fire { background-color: var(--color-fire); }
+.bg-earth { background-color: var(--color-earth); }
+.bg-metal { background-color: var(--color-metal); }
+.bg-water { background-color: var(--color-water); }
+
+/* 오행 뱃지 */
+.badge-element {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+}
+
+/* === 8. 버튼 스타일 === */
+
+/* 기본 버튼 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+/* 프리미엄 버튼 (황금색) */
+.btn-premium {
+  background: linear-gradient(135deg, #D4A853, #C9953B);
+  color: #1F2937;
+  box-shadow: 0 2px 8px rgba(212, 168, 83, 0.3);
+}
+
+.btn-premium:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(212, 168, 83, 0.4);
+}
+
+/* 아웃라인 버튼 */
+.btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+}
+
+.btn-outline:hover {
+  background: var(--bg-muted);
+  border-color: var(--border-dark);
+}
+
+/* 토글 그룹 (성별 선택 등) */
+.toggle-group {
+  display: flex;
+  gap: 0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  background: var(--bg-muted);
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toggle-btn:hover {
+  color: var(--text-primary);
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.toggle-btn.active {
+  color: white;
+  background: linear-gradient(135deg, #D4A853, #C9953B);
+  box-shadow: 0 2px 4px rgba(212, 168, 83, 0.3);
+}
+
+/* 스위치 토글 (양력/음력, 시간모름 등) */
+.switch-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-light);
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.switch.active {
+  background: linear-gradient(135deg, #D4A853, #C9953B);
+  border-color: transparent;
+}
+
+.switch.active::after {
+  transform: translateX(20px);
+}
+
+/* === 9. 폼 요소 === */
+
+input, select, textarea {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-light);
+  border-radius: 0.5rem;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-water);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* 폼 라벨 */
+.form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+/* 보조 버튼 */
+.btn-secondary {
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--border-dark);
+}
+
+/* eastern-card (입력폼 카드) */
+.eastern-card {
+  background: var(--bg-card);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-paper-lg);
+  border: 1px solid var(--border-light);
+}
+
+/* === 10. 애니메이션 === */
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+/* === 11. 프린트 스타일 === */
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  
+  .report-card {
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+  
+  .btn, button {
+    display: none;
+  }
+}
+
+/* === 12. 레거시 호환 (기존 다크 테마 컴포넌트) === */
+
+/* Admin 페이지 등 다크 테마가 필요한 곳에서 사용 */
+.dark-theme {
+  --bg-main: #0a0f1a;
+  --bg-card: rgba(15, 23, 36, 0.85);
+  --text-primary: #f5f5f5;
+  --text-secondary: #9ca3af;
+  --border-light: rgba(255, 255, 255, 0.08);
+}
+
+.dark-theme body,
+body.dark-theme {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+}
+
+/* 기존 gold-text 호환 */
+.gold-text {
+  background: linear-gradient(135deg, #f5d485, #d4a853, #c9953b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 기존 glass-input 호환 */
+.glass-input {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+}
+
+/* === 13. Quill Editor Styles Support (Admin Content) === */
+.ql-align-center, .prose .ql-align-center {
+  text-align: center !important;
+}
+
+.ql-align-right, .prose .ql-align-right {
+  text-align: right !important;
+}
+
+.ql-align-justify, .prose .ql-align-justify {
+  text-align: justify !important;
+}

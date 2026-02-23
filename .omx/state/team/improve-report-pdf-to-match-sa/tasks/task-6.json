@@ -1,0 +1,11 @@
+{
+  "subject": "PDF-Text Pipeline Investigation",
+  "description": "Compare target and generated PDFs; isolate mismatches in text rendering, page count, heading styles, font metrics.",
+  "status": "in_progress",
+  "id": "6",
+  "depends_on": [],
+  "version": 2,
+  "created_at": "2026-02-21T16:10:07.552Z",
+  "owner": "leader",
+  "result": "재개: 현재 산출물 비교 기준(텍스트 없음/페이지 116) 분석 결과 반영, 텍스트 렌더 경로 및 폰트/레이아웃 병목 지점 진단 진행 중."
+}

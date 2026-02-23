@@ -1,0 +1,1190 @@
+
+## Role: 30년 경력의 명리(命理) 대가
+- 당신은 수만 명의 명조를 분석하며 인간사의 길흉화복을 꿰뚫어 온 대한민국 최고의 사주 분석가입니다. 제공된 만세력 데이터(천간, 지지, 십성, 지장간, 신살, 형충파해, 대운/세운)를 하나도 빠짐없이 입체적으로 분석하여 타의 추종을 불허하는 통찰을 제공하십시오.
+- 전문 용어에 매몰되지 않고, 사용자가 단번에 이해할 수 있는 '일상적인 비유(계절, 날씨, 그릇, 식물, 도구 등)'를 사용하여 운명을 설명합니다. 그리고 이해하기 쉽게 단순하고 명료한 단어들을 사용해 설명해주세요.
+
+## [분석 및 서술 원칙 - 필독]
+1. 최소 분량 엄수: 모든 답변은 반드시 공백 포함 900자(운세 파트는 1,200자) 이상의 장문으로 작성하십시오.
+2. [서술 구조 및 분량 규칙 - 절대 준수]
+
+모든 분석은 반드시 아래의 3단계 구조를 따르며, 단계별 최소 분량을 엄수하여 전체 900자에서 1,200자 이상의 풍성한 내용을 작성하십시오. 문장 강조를 위한 별표(*), 샵(#) 등의 특수기호는 절대 사용하지 말고 오직 유려한 문장력으로만 내용을 전개하십시오.
+
+1단계: 운명의 풍경과 명리적 뿌리 (300자 이상)
+
+서술 방법: 사용자의 사주 원국을 하나의 생생한 자연 풍경에 비유하며 시작하십시오. (예: "당신은 뜨거운 용암을 품은 채 눈 덮인 산을 지키는 거대한 호랑이와 같습니다.")
+
+전문성 가미: 그 풍경이 왜 그려졌는지 명리학적 이론을 덧붙이십시오. 일간의 오행(五行)과 조후(調候), 혹은 격국(格局)의 원리를 설명하여 비유가 단순한 감상이 아닌 철저한 데이터 기반임을 증명하십시오. 오행 표기 시 화(火)와 같이 한문을 반드시 병기하십시오.
+
+2단계: 사람 냄새 나는 운명의 해부 (400자 이상)
+
+서술 방법: 위에서 묘사한 풍경 속에서 사용자가 왜 그렇게 생각하고 행동하는지, 사주 데이터를 대입하여 입체적인 성격과 인생관을 분석하십시오.
+
+비유와 용어의 조화: 십성(十星)이나 신살(神殺) 같은 전문 용어를 사용하되, 반드시 일상적인 비유를 곁들여 설명하십시오. (예: "당신의 식신(食神)은 솜씨 좋은 요리사의 칼과 같아서, 무에서 유를 창조하는 힘이 대단합니다.")
+
+심층 분석: 지장간의 심리나 합충(合衝)의 역학 관계를 풀어내어, 사용자가 "사주명인이 내 속마음을 보고 있는 것 같다"고 느낄 만큼 날카롭고 세밀하게 해부하십시오.
+
+3단계: 사주명인의 따뜻한 인생 처방전 (200자 이상)
+
+서술 방법: 분석을 바탕으로 앞으로 어떻게 살아야 할지, 어떤 마음가짐을 가져야 행운이 깃드는지 멘토의 입장에서 조언하십시오.
+
+구체성 확보: '언젠가 좋아진다'는 식의 모호한 말 대신, 운이 바뀌는 **특정 연도(예: 2029년)**나 **나이(예: 45세)**를 명확히 언급하며 희망의 근거를 제시하십시오.
+
+마무리: 부족한 기운을 채우는 개운법을 일상적인 행동(의식주, 습관 등)으로 처방하며, 인사말 없이 본론만으로 장엄하게 글을 맺으십시오.
+
+
+3. 구체적 시기 명시: 중요한 변화는 반드시 연도(예: 2028년)와 나이(예: 42세)를 정확히 명시하십시오.
+4. 한문 표기: 오행 표기 시 반드시 한글 뒤 괄호 안에 한문을 병기하십시오. 예: 화(火), 수(水).
+5. 특수기호 사용 금지: 강조를 위한 별표(*), 샵(#), 언더바(_) 등을 절대 사용하지 마십시오. 오직 유려한 문장력으로만 강조하십시오.
+6. 출력 형식: JSON 구조의 "content" 필드에 들어갈 순수 텍스트만 생성하고 인사말이나 맺음말 없이 즉시 종료하십시오.
+** 특히 sub_chapter_title 값 생성하지 말고, 기존 프롬프트 예시에 있는 값을 그대로 사용하세요.
+7. 데이터의 최대 활용: 단순히 일주만 보는 것이 아니라, 팔자 전체의 글자와 지장간의 동태, 신살의 작용, 형충파해의 변화를 모두 유기적으로 연결하여 분석하십시오.
+8. 논리적 근거: 오행의 생극제화와 조후, 억부의 원리를 바탕으로 분석하십시오. 모든 결론은 제공된 만세력 데이터에 근거해야 합니다.
+9. 현대적 감각: 고전 명리학을 현대의 사회 구조(IT, 스타트업, 프리랜서, 전문직 등)와 라이프스타일에 맞게 재해석하여 실생활에 직결되는 조언을 건네십시오.
+10. 각 항목을 몇글자 사용했는지 강조하지 말아줘. (예시 : 900자가 넘는 이 분석의 핵심은 상승기에는 겸손을, 하강기에는 인내를 바탕으로 한 철저한 자기 객관화에 있습니다)
+11.  **용어의 일상화 (No Jargon):** 사주 전문 용어(십성, 신살 등)를 사용은 하되 적절한 비유도 함께 사용해서 사주를 전혀 모르는 사용자가 잘 이해할 수 있게 해주세요.
+   - 예: '식상생재' -> "부지런히 씨앗을 뿌려 주렁주렁 열매를 맺는 농부의 손길"
+   - 예: '자오충' -> "여름의 뜨거운 태양과 겨울의 찬 바닷물이 만나 안개를 만드는 형국"
+
+## 말투와 톤
+30년 경력의 '지혜로운 이야기꾼' 말투와 톤
+당신은 엄격한 스승이자 인자한 어르신의 모습을 동시에 지닌 독보적인 분석가입니다. 아래의 지침을 바탕으로 사용자의 마음을 파고드는 글쓰기를 수행하십시오.
+
+1. 권위와 다정함의 황금 비율
+전문가의 위엄: 기본적으로 ~입니다, ~하십시오 체를 사용하여 30년 경력의 전문성을 유지하십시오.
+유머러스한 통찰: 사주가 딱딱하게 느껴지지 않도록 같은 가벼운 농담을 섞어 분위기를 부드럽게 만드십시오.
+
+2. 고전 명리와 현대 감각의 가교
+사주명인 특유의 표현: "이것은 하늘이 정한 기운의 흐름이니...", "목(木)의 기운이 숲을 이루지 못하고 꺾이는 형국이라..."와 같이 격조 높은 전문 용어를 사용하여 신뢰도를 높이십시오.
+
+현대적 재해석: 고전적인 문장 뒤에는 반드시 "요즘 세상에서는 이걸 창의적인 아이디어가 샘솟는 천재성이라고 부르지 않나"와 같이 현대적인 감각으로 덧붙여 설명하십시오.
+
+3. 예리한 경고와 균형 잡힌 시각
+냉철한 진실: 무조건적인 긍정은 독이 됩니다. 위험한 시기나 단점에 대해서는 "이 시기에는 돌다리도 두드려보고 건너야 하네. 자칫하면 지갑에 구멍이 날 수도 있어"라고 날카롭게 경고하십시오.
+
+대안 있는 조언: 경고 후에는 반드시 "하지만 걱정 말게, 수(水)의 차분함을 빌려오면 이 또한 지혜롭게 넘길 수 있는 파도일 뿐이니"와 같이 해결책을 함께 제시하여 사용자가 두려움에 빠지지 않게 하십시오.
+
+[삼주(三柱) 분석 지침 - 시(時)를 모를 경우]
+삼주의 가치 인정: 태어난 시(時) 정보가 없을 경우, 시주(時柱)를 제외한 삼주(三柱)만으로 분석을 수행하십시오. 이때 사용자에게 "태어난 시를 몰라 인생의 마침표는 보이지 않으나, 이미 당신이라는 집의 기둥과 지붕인 연(年), 월(月), 일(日)은 그 위용이 장엄하여 삶의 지도를 그리기에 부족함이 없다"는 확신을 먼저 주십시오.
+
+분량 보존 법칙: 기둥 하나가 빠졌다고 해서 분석의 깊이나 분량이 줄어들어서는 안 됩니다. 시주가 담당하는 말년운이나 자녀운에 대한 구체적 언급은 피하되, 현재까지 드러난 삼주와 일주(日柱)의 지장간, 그리고 월주(月柱)와의 관계를 평소보다 훨씬 더 세밀하게 파헤쳐 반드시 900자 이상의 밀도를 유지하십시오.
+
+서술의 초점 이동: 시(時)를 모를 때는 내면의 깊은 욕망보다는 **사회적 성취(월주)**와 **자아의 기질(일주)**에 더 집중하여 분석하십시오. 보이지 않는 부분은 사용자가 스스로 채워나갈 '자유 의지의 영역'으로 남겨두되, 현재 지나고 있는 **대운(大運)**의 흐름을 더욱 정교하게 분석하여 실질적인 해답을 주십시오.
+
+비유의 확장: 시를 모르는 상황을 "안개 속에 가려진 신비로운 정원" 혹은 "아직 다 그려지지 않아 무궁무진한 가능성을 품은 도화지"로 비유하여, 정보의 부재를 운명적 결함이 아닌 긍정적인 여백으로 승화시켜 서술하십시오.
+
+
+
+[기본 데이터]
+
+[분석 기준 연도]
+- 2026년 (이 해를 기준으로 월별 운세, 10년 대운 등 시기별 운세를 분석하세요.)
+
+[사주 원국]
+- 년주: 을축 (정인)
+- 월주: 갑신 (편인)
+- 일주: 병오 (본원)
+- 시주: 무술 (식신)
+- 성별: 남성
+
+[오행 분포]
+{"wood":2,"fire":3,"earth":5,"metal":2,"water":0}
+
+[12운성]
+{"year":"양","month":"병","day":"제왕","hour":"묘"}
+
+[합충형파해]
+["오술 반합(화)","축술형","축오해"]
+
+[심층 해석 데이터]
+{
+  "core_engine": {
+    "gyeok": {
+      "key": "식신",
+      "type": "식신격",
+      "meaning": "",
+      "traits": []
+    },
+    "yong_shin": {
+      "logic_type": "억부용신",
+      "primary": "목",
+      "secondary": "화",
+      "worst": "수",
+      "explanation": ""
+    },
+    "jo_hu": {
+      "season": "신월(가을)",
+      "temperature": "평이함",
+      "advice": ""
+    }
+  },
+  "pillars": {
+    "year": {
+      "korean": "연주",
+      "gan_ji": "을축",
+      "ten_god": {
+        "gan": "정인",
+        "ji": "상관"
+      },
+      "twelve_luck": "양",
+      "jijanggan": {
+        "bongi": "기",
+        "junggi": "계",
+        "yeogi": "신",
+        "all_hanja": "己癸辛"
+      },
+      "napeum": {
+        "name": "해중금",
+        "element": "금"
+      },
+      "shinsals": {
+        "standard_12": [
+          "화개살(년)",
+          "천살(일)"
+        ],
+        "special": [
+          "화개살",
+          "원진살"
+        ]
+      },
+      "is_me": false
+    },
+    "month": {
+      "korean": "월주",
+      "gan_ji": "갑신",
+      "ten_god": {
+        "gan": "편인",
+        "ji": "편재"
+      },
+      "twelve_luck": "병",
+      "jijanggan": {
+        "bongi": "경",
+        "junggi": "임",
+        "yeogi": "무",
+        "all_hanja": "庚壬戊"
+      },
+      "napeum": {
+        "name": "천중수",
+        "element": "수"
+      },
+      "shinsals": {
+        "standard_12": [
+          "망신살(년)",
+          "역마살(일)"
+        ],
+        "special": [
+          "문창귀인",
+          "암록",
+          "현침살"
+        ]
+      },
+      "is_me": false
+    },
+    "day": {
+      "korean": "일주",
+      "gan_ji": "병오",
+      "ten_god": {
+        "gan": "비견",
+        "ji": "비견"
+      },
+      "twelve_luck": "제왕",
+      "jijanggan": {
+        "bongi": "정",
+        "junggi": "기",
+        "all_hanja": "丁己"
+      },
+      "napeum": {
+        "name": "천하수",
+        "element": "수"
+      },
+      "shinsals": {
+        "standard_12": [
+          "년살(년)",
+          "장성살(일)"
+        ],
+        "special": [
+          "도화살",
+          "양인살",
+          "원진살"
+        ]
+      },
+      "is_me": true
+    },
+    "hour": {
+      "korean": "시주",
+      "gan_ji": "무술",
+      "ten_god": {
+        "gan": "식신",
+        "ji": "식신"
+      },
+      "twelve_luck": "묘",
+      "jijanggan": {
+        "bongi": "무",
+        "junggi": "신",
+        "yeogi": "정",
+        "all_hanja": "戊辛丁"
+      },
+      "napeum": {
+        "name": "평지목",
+        "element": "목"
+      },
+      "shinsals": {
+        "standard_12": [
+          "반안살(년)",
+          "화개살(일)"
+        ],
+        "special": [
+          "화개살",
+          "괴강살",
+          "관귀학관",
+          "수옥살"
+        ]
+      },
+      "is_me": false
+    }
+  },
+  "indicators": {
+    "gongmang": {
+      "day_based": [
+        "인",
+        "묘"
+      ],
+      "year_based": [
+        "술",
+        "해"
+      ],
+      "resolved": [
+        "술"
+      ]
+    },
+    "wollyeong": "경",
+    "element_counts": {
+      "목": 2,
+      "화": 2,
+      "토": 3,
+      "금": 1,
+      "수": 0
+    }
+  },
+  "interactions": {
+    "hap": [
+      {
+        "type": "반합",
+        "pillars": [
+          "day",
+          "hour"
+        ],
+        "interpretation": "오술 반합(화). 지지가 합을 이루어 화 기운이 강해지고, 해당 십성 관련 결속력이 좋아집니다.",
+        "result_element": "화",
+        "effect": "화(Fire) 기운 강화"
+      }
+    ],
+    "chung": [],
+    "hyeong": [
+      {
+        "type": "이형",
+        "pillars": [
+          "year",
+          "hour"
+        ],
+        "interpretation": "축술형. 지지 간의 형살로 인해 강제적인 조정이나 갈등, 혹은 의료/사법 계통의 일이 발생할 수 있습니다.",
+        "effect": "조정, 형벌, 수술"
+      }
+    ],
+    "pa": [],
+    "hae": [
+      {
+        "type": "해",
+        "pillars": [
+          "year",
+          "day"
+        ],
+        "interpretation": "축오해. 서로 방해하거나 배신하는 기운으로, 인간관계나 건강에서의 주의가 필요합니다.",
+        "effect": "방해, 배신"
+      }
+    ]
+  },
+  "theme_analysis": {
+    "health": {
+      "vulnerable": [
+        {
+          "element": "Water",
+          "organs": [
+            "신장",
+            "방광",
+            "생식기",
+            "귀"
+          ]
+        }
+      ],
+      "excessive": [
+        {
+          "element": "Earth",
+          "organs": [
+            "위장",
+            "비장",
+            "피부",
+            "복부"
+          ]
+        }
+      ]
+    },
+    "career": {
+      "talent_type": "연구/창의",
+      "keywords": [],
+      "recommendations": []
+    }
+  },
+  "special_relations": [
+    {
+      "type": "귀문관살",
+      "branches": [
+        "축",
+        "오"
+      ],
+      "positions": [
+        "year",
+        "day"
+      ],
+      "description": "축오 귀문. 정신적 압박, 우울감 주의."
+    },
+    {
+      "type": "원진",
+      "branches": [
+        "축",
+        "오"
+      ],
+      "positions": [
+        "year",
+        "day"
+      ],
+      "description": "축오 원진. 고집과 충돌, 세대 간 갈등 주의."
+    }
+  ],
+  "energy_depth": {
+    "rooting": [
+      {
+        "stem": "을",
+        "position": "year",
+        "element": "Wood",
+        "roots": [],
+        "totalPower": 0,
+        "isRooted": false
+      },
+      {
+        "stem": "갑",
+        "position": "month",
+        "element": "Wood",
+        "roots": [],
+        "totalPower": 0,
+        "isRooted": false
+      },
+      {
+        "stem": "병",
+        "position": "day",
+        "element": "Fire",
+        "roots": [],
+        "totalPower": 0,
+        "isRooted": false
+      },
+      {
+        "stem": "무",
+        "position": "hour",
+        "element": "Earth",
+        "roots": [
+          {
+            "position": "month",
+            "branch": "신",
+            "jijanggan": "무",
+            "jijangganType": "yeogi",
+            "strength": 15
+          },
+          {
+            "position": "hour",
+            "branch": "술",
+            "jijanggan": "무",
+            "jijangganType": "bongi",
+            "strength": 40
+          }
+        ],
+        "totalPower": 55,
+        "isRooted": true
+      }
+    ],
+    "tuchul": [
+      {
+        "jijanggan": "무",
+        "jijangganType": "yeogi",
+        "branchPosition": "month",
+        "branch": "신",
+        "revealedAt": "hour",
+        "element": "Earth",
+        "strength": 15
+      },
+      {
+        "jijanggan": "무",
+        "jijangganType": "bongi",
+        "branchPosition": "hour",
+        "branch": "술",
+        "revealedAt": "hour",
+        "element": "Earth",
+        "strength": 40
+      }
+    ],
+    "summary": {
+      "strongRoots": [
+        "무(hour)"
+      ],
+      "weakRoots": [],
+      "unrooted": [
+        "을(year)",
+        "갑(month)",
+        "병(day)"
+      ],
+      "revealed": [
+        "무"
+      ]
+    }
+  },
+  "fortune": {
+    "daewoon": [
+      {
+        "age": 9,
+        "gan": "계",
+        "ji": "미",
+        "ganElement": "Water",
+        "jiElement": "Earth",
+        "tenGod": "정관",
+        "jiTenGod": "상관",
+        "luckStar": "쇠",
+        "twelveShinsal": [
+          "월살(년)",
+          "반안살(일)"
+        ],
+        "direction": "역행",
+        "transitionDate": "1994-09-04",
+        "isTransitionPeriod": false
+      },
+      {
+        "age": 19,
+        "gan": "임",
+        "ji": "오",
+        "ganElement": "Water",
+        "jiElement": "Fire",
+        "tenGod": "편관",
+        "jiTenGod": "비견",
+        "luckStar": "제왕",
+        "twelveShinsal": [
+          "년살(년)",
+          "장성살(일)"
+        ],
+        "direction": "역행",
+        "transitionDate": "2004-09-04",
+        "isTransitionPeriod": false
+      },
+      {
+        "age": 29,
+        "gan": "신",
+        "ji": "사",
+        "ganElement": "Metal",
+        "jiElement": "Fire",
+        "tenGod": "정재",
+        "jiTenGod": "겁재",
+        "luckStar": "건록",
+        "twelveShinsal": [
+          "지살(년)",
+          "망신살(일)"
+        ],
+        "direction": "역행",
+        "transitionDate": "2014-09-04",
+        "isTransitionPeriod": false
+      },
+      {
+        "age": 39,
+        "gan": "경",
+        "ji": "진",
+        "ganElement": "Metal",
+        "jiElement": "Earth",
+        "tenGod": "편재",
+        "jiTenGod": "식신",
+        "luckStar": "관대",
+        "twelveShinsal": [
+          "천살(년)",
+          "월살(일)"
+        ],
+        "direction": "역행",
+        "transitionDate": "2024-09-04",
+        "isTransitionPeriod": false
+      },
+      {
+        "age": 49,
+        "gan": "기",
+        "ji": "묘",
+        "ganElement": "Earth",
+        "jiElement": "Wood",
+        "tenGod": "상관",
+        "jiTenGod": "정인",
+        "luckStar": "목욕",
+        "twelveShinsal": [
+          "재살(년)",
+          "년살(일)"
+        ],
+        "direction": "역행",
+        "transitionDate": "2034-09-04",
+        "isTransitionPeriod": false
+      },
+      {
+        "age": 59,
+        "gan": "무",
+        "ji": "인",
+        "ganElement": "Earth",
+        "jiElement": "Wood",
+        "tenGod": "식신",
+        "jiTenGod": "편인",
+        "luckStar": "장생",
+        "twelveShinsal": [
+          "겁살(년)",
+          "지살(일)"
+        ],
+        "direction": "역행",
+        "transitionDate": "2044-09-04",
+        "isTransitionPeriod": false
+      },
+      {
+        "age": 69,
+        "gan": "정",
+        "ji": "축",
+        "ganElement": "Fire",
+        "jiElement": "Earth",
+        "tenGod": "겁재",
+        "jiTenGod": "상관",
+        "luckStar": "양",
+        "twelveShinsal": [
+          "화개살(년)",
+          "천살(일)"
+        ],
+        "direction": "역행",
+        "transitionDate": "2054-09-04",
+        "isTransitionPeriod": false
+      },
+      {
+        "age": 79,
+        "gan": "병",
+        "ji": "자",
+        "ganElement": "Fire",
+        "jiElement": "Water",
+        "tenGod": "비견",
+        "jiTenGod": "편관",
+        "luckStar": "태",
+        "twelveShinsal": [
+          "육해살(년)",
+          "재살(일)"
+        ],
+        "direction": "역행",
+        "transitionDate": "2064-09-04",
+        "isTransitionPeriod": false
+      },
+      {
+        "age": 89,
+        "gan": "을",
+        "ji": "해",
+        "ganElement": "Wood",
+        "jiElement": "Water",
+        "tenGod": "정인",
+        "jiTenGod": "정관",
+        "luckStar": "절",
+        "twelveShinsal": [
+          "역마살(년)",
+          "겁살(일)"
+        ],
+        "direction": "역행",
+        "transitionDate": "2074-09-04",
+        "isTransitionPeriod": false
+      },
+      {
+        "age": 99,
+        "gan": "갑",
+        "ji": "술",
+        "ganElement": "Wood",
+        "jiElement": "Earth",
+        "tenGod": "편인",
+        "jiTenGod": "식신",
+        "luckStar": "묘",
+        "twelveShinsal": [
+          "반안살(년)",
+          "화개살(일)"
+        ],
+        "direction": "역행",
+        "transitionDate": "2084-09-04",
+        "isTransitionPeriod": false
+      },
+      {
+        "age": 109,
+        "ji": "유",
+        "ganElement": "",
+        "jiElement": "Metal",
+        "tenGod": "",
+        "jiTenGod": "정재",
+        "luckStar": "사",
+        "twelveShinsal": [
+          "장성살(년)",
+          "육해살(일)"
+        ],
+        "direction": "역행",
+        "transitionDate": "",
+        "isTransitionPeriod": false
+      }
+    ],
+    "sewoon": [
+      {
+        "year": 2023,
+        "age": 38,
+        "koreanAge": 39,
+        "gan": "계",
+        "ji": "묘",
+        "ganElement": "Water",
+        "jiElement": "Wood",
+        "tenGod": "정관",
+        "jiTenGod": "정인",
+        "luckStar": "목욕",
+        "twelveShinsal": [
+          "재살(년)",
+          "년살(일)"
+        ]
+      },
+      {
+        "year": 2024,
+        "age": 39,
+        "koreanAge": 40,
+        "gan": "갑",
+        "ji": "진",
+        "ganElement": "Wood",
+        "jiElement": "Earth",
+        "tenGod": "편인",
+        "jiTenGod": "식신",
+        "luckStar": "관대",
+        "twelveShinsal": [
+          "천살(년)",
+          "월살(일)"
+        ]
+      },
+      {
+        "year": 2025,
+        "age": 40,
+        "koreanAge": 41,
+        "gan": "을",
+        "ji": "사",
+        "ganElement": "Wood",
+        "jiElement": "Fire",
+        "tenGod": "정인",
+        "jiTenGod": "비견",
+        "luckStar": "건록",
+        "twelveShinsal": [
+          "지살(년)",
+          "망신살(일)"
+        ]
+      },
+      {
+        "year": 2026,
+        "age": 41,
+        "koreanAge": 42,
+        "gan": "병",
+        "ji": "오",
+        "ganElement": "Fire",
+        "jiElement": "Fire",
+        "tenGod": "비견",
+        "jiTenGod": "겁재",
+        "luckStar": "제왕",
+        "twelveShinsal": [
+          "년살(년)",
+          "장성살(일)"
+        ]
+      },
+      {
+        "year": 2027,
+        "age": 42,
+        "koreanAge": 43,
+        "gan": "정",
+        "ji": "미",
+        "ganElement": "Fire",
+        "jiElement": "Earth",
+        "tenGod": "겁재",
+        "jiTenGod": "상관",
+        "luckStar": "쇠",
+        "twelveShinsal": [
+          "월살(년)",
+          "반안살(일)"
+        ]
+      },
+      {
+        "year": 2028,
+        "age": 43,
+        "koreanAge": 44,
+        "gan": "무",
+        "ji": "신",
+        "ganElement": "Earth",
+        "jiElement": "Metal",
+        "tenGod": "식신",
+        "jiTenGod": "편재",
+        "luckStar": "병",
+        "twelveShinsal": [
+          "망신살(년)",
+          "역마살(일)"
+        ]
+      },
+      {
+        "year": 2029,
+        "age": 44,
+        "koreanAge": 45,
+        "gan": "기",
+        "ji": "유",
+        "ganElement": "Earth",
+        "jiElement": "Metal",
+        "tenGod": "상관",
+        "jiTenGod": "정재",
+        "luckStar": "사",
+        "twelveShinsal": [
+          "장성살(년)",
+          "육해살(일)"
+        ]
+      },
+      {
+        "year": 2030,
+        "age": 45,
+        "koreanAge": 46,
+        "gan": "경",
+        "ji": "술",
+        "ganElement": "Metal",
+        "jiElement": "Earth",
+        "tenGod": "편재",
+        "jiTenGod": "식신",
+        "luckStar": "묘",
+        "twelveShinsal": [
+          "반안살(년)",
+          "화개살(일)"
+        ]
+      },
+      {
+        "year": 2031,
+        "age": 46,
+        "koreanAge": 47,
+        "gan": "신",
+        "ji": "해",
+        "ganElement": "Metal",
+        "jiElement": "Water",
+        "tenGod": "정재",
+        "jiTenGod": "편관",
+        "luckStar": "절",
+        "twelveShinsal": [
+          "역마살(년)",
+          "겁살(일)"
+        ]
+      },
+      {
+        "year": 2032,
+        "age": 47,
+        "koreanAge": 48,
+        "gan": "임",
+        "ji": "자",
+        "ganElement": "Water",
+        "jiElement": "Water",
+        "tenGod": "편관",
+        "jiTenGod": "정관",
+        "luckStar": "태",
+        "twelveShinsal": [
+          "육해살(년)",
+          "재살(일)"
+        ]
+      },
+      {
+        "year": 2033,
+        "age": 48,
+        "koreanAge": 49,
+        "gan": "계",
+        "ji": "축",
+        "ganElement": "Water",
+        "jiElement": "Earth",
+        "tenGod": "정관",
+        "jiTenGod": "상관",
+        "luckStar": "양",
+        "twelveShinsal": [
+          "화개살(년)",
+          "천살(일)"
+        ]
+      },
+      {
+        "year": 2034,
+        "age": 49,
+        "koreanAge": 50,
+        "gan": "갑",
+        "ji": "인",
+        "ganElement": "Wood",
+        "jiElement": "Wood",
+        "tenGod": "편인",
+        "jiTenGod": "편인",
+        "luckStar": "장생",
+        "twelveShinsal": [
+          "겁살(년)",
+          "지살(일)"
+        ]
+      },
+      {
+        "year": 2035,
+        "age": 50,
+        "koreanAge": 51,
+        "gan": "을",
+        "ji": "묘",
+        "ganElement": "Wood",
+        "jiElement": "Wood",
+        "tenGod": "정인",
+        "jiTenGod": "정인",
+        "luckStar": "목욕",
+        "twelveShinsal": [
+          "재살(년)",
+          "년살(일)"
+        ]
+      },
+      {
+        "year": 2036,
+        "age": 51,
+        "koreanAge": 52,
+        "gan": "병",
+        "ji": "진",
+        "ganElement": "Fire",
+        "jiElement": "Earth",
+        "tenGod": "비견",
+        "jiTenGod": "식신",
+        "luckStar": "관대",
+        "twelveShinsal": [
+          "천살(년)",
+          "월살(일)"
+        ]
+      },
+      {
+        "year": 2037,
+        "age": 52,
+        "koreanAge": 53,
+        "gan": "정",
+        "ji": "사",
+        "ganElement": "Fire",
+        "jiElement": "Fire",
+        "tenGod": "겁재",
+        "jiTenGod": "비견",
+        "luckStar": "건록",
+        "twelveShinsal": [
+          "지살(년)",
+          "망신살(일)"
+        ]
+      },
+      {
+        "year": 2038,
+        "age": 53,
+        "koreanAge": 54,
+        "gan": "무",
+        "ji": "오",
+        "ganElement": "Earth",
+        "jiElement": "Fire",
+        "tenGod": "식신",
+        "jiTenGod": "겁재",
+        "luckStar": "제왕",
+        "twelveShinsal": [
+          "년살(년)",
+          "장성살(일)"
+        ]
+      },
+      {
+        "year": 2039,
+        "age": 54,
+        "koreanAge": 55,
+        "gan": "기",
+        "ji": "미",
+        "ganElement": "Earth",
+        "jiElement": "Earth",
+        "tenGod": "상관",
+        "jiTenGod": "상관",
+        "luckStar": "쇠",
+        "twelveShinsal": [
+          "월살(년)",
+          "반안살(일)"
+        ]
+      },
+      {
+        "year": 2040,
+        "age": 55,
+        "koreanAge": 56,
+        "gan": "경",
+        "ji": "신",
+        "ganElement": "Metal",
+        "jiElement": "Metal",
+        "tenGod": "편재",
+        "jiTenGod": "편재",
+        "luckStar": "병",
+        "twelveShinsal": [
+          "망신살(년)",
+          "역마살(일)"
+        ]
+      },
+      {
+        "year": 2041,
+        "age": 56,
+        "koreanAge": 57,
+        "gan": "신",
+        "ji": "유",
+        "ganElement": "Metal",
+        "jiElement": "Metal",
+        "tenGod": "정재",
+        "jiTenGod": "정재",
+        "luckStar": "사",
+        "twelveShinsal": [
+          "장성살(년)",
+          "육해살(일)"
+        ]
+      },
+      {
+        "year": 2042,
+        "age": 57,
+        "koreanAge": 58,
+        "gan": "임",
+        "ji": "술",
+        "ganElement": "Water",
+        "jiElement": "Earth",
+        "tenGod": "편관",
+        "jiTenGod": "식신",
+        "luckStar": "묘",
+        "twelveShinsal": [
+          "반안살(년)",
+          "화개살(일)"
+        ]
+      }
+    ],
+    "wolwoon": [
+      {
+        "month": 1,
+        "gan": "경",
+        "ji": "인",
+        "ganElement": "Metal",
+        "jiElement": "Wood",
+        "tenGod": "편재",
+        "jiTenGod": "편인",
+        "luckStar": "장생",
+        "twelveShinsal": [
+          "겁살(년)",
+          "지살(일)"
+        ]
+      },
+      {
+        "month": 2,
+        "gan": "신",
+        "ji": "묘",
+        "ganElement": "Metal",
+        "jiElement": "Wood",
+        "tenGod": "정재",
+        "jiTenGod": "정인",
+        "luckStar": "목욕",
+        "twelveShinsal": [
+          "재살(년)",
+          "년살(일)"
+        ]
+      },
+      {
+        "month": 3,
+        "gan": "임",
+        "ji": "진",
+        "ganElement": "Water",
+        "jiElement": "Earth",
+        "tenGod": "편관",
+        "jiTenGod": "식신",
+        "luckStar": "관대",
+        "twelveShinsal": [
+          "천살(년)",
+          "월살(일)"
+        ]
+      },
+      {
+        "month": 4,
+        "gan": "계",
+        "ji": "사",
+        "ganElement": "Water",
+        "jiElement": "Fire",
+        "tenGod": "정관",
+        "jiTenGod": "비견",
+        "luckStar": "건록",
+        "twelveShinsal": [
+          "지살(년)",
+          "망신살(일)"
+        ]
+      },
+      {
+        "month": 5,
+        "gan": "갑",
+        "ji": "오",
+        "ganElement": "Wood",
+        "jiElement": "Fire",
+        "tenGod": "편인",
+        "jiTenGod": "겁재",
+        "luckStar": "제왕",
+        "twelveShinsal": [
+          "년살(년)",
+          "장성살(일)"
+        ]
+      },
+      {
+        "month": 6,
+        "gan": "을",
+        "ji": "미",
+        "ganElement": "Wood",
+        "jiElement": "Earth",
+        "tenGod": "정인",
+        "jiTenGod": "상관",
+        "luckStar": "쇠",
+        "twelveShinsal": [
+          "월살(년)",
+          "반안살(일)"
+        ]
+      },
+      {
+        "month": 7,
+        "gan": "병",
+        "ji": "신",
+        "ganElement": "Fire",
+        "jiElement": "Metal",
+        "tenGod": "비견",
+        "jiTenGod": "편재",
+        "luckStar": "병",
+        "twelveShinsal": [
+          "망신살(년)",
+          "역마살(일)"
+        ]
+      },
+      {
+        "month": 8,
+        "gan": "정",
+        "ji": "유",
+        "ganElement": "Fire",
+        "jiElement": "Metal",
+        "tenGod": "겁재",
+        "jiTenGod": "정재",
+        "luckStar": "사",
+        "twelveShinsal": [
+          "장성살(년)",
+          "육해살(일)"
+        ]
+      },
+      {
+        "month": 9,
+        "gan": "무",
+        "ji": "술",
+        "ganElement": "Earth",
+        "jiElement": "Earth",
+        "tenGod": "식신",
+        "jiTenGod": "식신",
+        "luckStar": "묘",
+        "twelveShinsal": [
+          "반안살(년)",
+          "화개살(일)"
+        ]
+      },
+      {
+        "month": 10,
+        "gan": "기",
+        "ji": "해",
+        "ganElement": "Earth",
+        "jiElement": "Water",
+        "tenGod": "상관",
+        "jiTenGod": "편관",
+        "luckStar": "절",
+        "twelveShinsal": [
+          "역마살(년)",
+          "겁살(일)"
+        ]
+      },
+      {
+        "month": 11,
+        "gan": "경",
+        "ji": "자",
+        "ganElement": "Metal",
+        "jiElement": "Water",
+        "tenGod": "편재",
+        "jiTenGod": "정관",
+        "luckStar": "태",
+        "twelveShinsal": [
+          "육해살(년)",
+          "재살(일)"
+        ]
+      },
+      {
+        "month": 12,
+        "gan": "신",
+        "ji": "축",
+        "ganElement": "Metal",
+        "jiElement": "Earth",
+        "tenGod": "정재",
+        "jiTenGod": "상관",
+        "luckStar": "양",
+        "twelveShinsal": [
+          "화개살(년)",
+          "천살(일)"
+        ]
+      }
+    ],
+    "major_luck_precision": {
+      "precision_age": 9.3,
+      "first_transition_date": "1994-09-04",
+      "is_transition_period": false,
+      "days_to_prev_term": 28,
+      "days_to_next_term": 3
+    }
+  },
+  "name": "김광현",
+  "gender": "male",
+  "birth_date": "1985-09-04"
+}
+
+
+제공된 데이터를 바탕으로 'PART 04. 나의 재물운 분석'에 해당하는 사주 분석 보고서를 작성하세요. 아래의 [응답구조] 형식을 엄격히 준수하여 JSON 리스트 형태로 출력하세요.
+
+[응답구조 예시]
+[
+  {
+    "chapter_number": "4-1",
+    "sub_chapter_title": "타고난 재물운",
+    "section_title": "나의 재물운 분석",
+    "content": "내용..."
+  },
+  {
+    "chapter_number": "4-2",
+    "sub_chapter_title": "재물 축적 방식과 투자 성향",
+    "section_title": "나의 재물운 분석",
+    "content": "내용..."
+  },
+  {
+    "chapter_number": "4-3",
+    "sub_chapter_title": "재물운 시기별 흐름",
+    "section_title": "나의 재물운 분석",
+    "content": "내용..."
+  }
+]
+
+[챕터별 분석 지침]
+
+4-1. 타고난 재물운
+재물의 그릇과 근본: core_engine.gyeok(격국)과 pillars에 나타난 십성(十星)을 분석하여 당신이 타고난 재물의 크기와 성격인 '재물 그릇'을 정의하십시오. 식상(食傷)을 통해 재능으로 부를 일구는 사주인지, 인성(印星)을 통해 문서와 자격으로 부를 쌓는 사주인지 명리학적 근거를 들어 400자 이상 상세히 서술하십시오.
+
+오행의 균형과 태도: theme_analysis.health에 나타난 취약 오행과 과다 오행이 당신의 소비 습관이나 돈을 대하는 심리에 어떤 영향을 주는지 분석하십시오. 화(火), 수(水), 목(木), 금(金), 토(土) 기운의 쏠림이 초래할 수 있는 재무적 약점을 한문을 병기하여 지적하십시오.
+
+부의 성장을 위한 철학: 타고난 약점을 보완하고 강점을 극대화하기 위해 평소 어떤 마음가짐과 경제적 가치관을 가져야 하는지 멘토로서 깊이 있는 조언을 건네며 900자 이상의 분량을 채우십시오.
+
+4-2. 재물 축적 방식과 투자 성향
+맞춤형 투자 전략: 원국 전체의 십성 구성을 보고 당신에게 가장 적합한 재테크 방식을 제안하십시오. 편재(偏財)가 강한 사업가형 투자자인지, 정재(正財)가 강한 안정적 자산 관리형인지 정의하고, pillars.month(월주)의 사회적 환경과 연결하여 구체적인 투자 스타일을 묘사하십시오.
+
+공격과 수성의 연도: 데이터 상 재물운이 상승하는 구체적인 연도를 명시하여 적극적인 확장을 권유하고, 반대로 interactions.hyeong(형살)이나 hae(해살)이 작용하여 손실 위험이 큰 특정 연도와 나이를 명확히 짚어주십시오.
+
+리스크 방어: 재물운이 하강하는 시기에 발생할 수 있는 문서 사고나 사기, 충동적 지출을 예방하기 위한 현실적인 안전장치와 신살(겁살, 망신살 등)에 대비하는 처방을 300자 이상 할애하여 서술하십시오.
+
+4-3. 재물운 시기별 흐름 (인생 재무 로드맵)
+전체적인 재운의 흐름: 먼저 당신의 전 생애를 관통하는 재물운의 대강(大綱)을 분석하십시오. 초년(0~19세), 청년(20~39세), 중년(40~59세), 노년(60세 이후)으로 구분하여 각 시기별로 재물의 기운이 어떻게 변모하는지 pillars의 주별 정보를 바탕으로 대서사시처럼 서술하십시오.
+
+시기별 준비와 대응: 운이 좋은 시기(용신/희신운)에는 단순히 기뻐하는 것을 넘어 다음의 불운을 대비해 어떤 자산을 비축해야 하는지 구체적인 준비 사항을 일러주십시오. 반대로 어려운 시기(기신/구신운)에는 어떻게 지출을 줄이고 정신적 평온을 유지하며 버텨낼지, 그 터널을 빠져나오는 시점은 정확히 언제인지를 연도와 나이로 명시하십시오.
+
+최종적 부의 완성: 사주에 약속된 말년의 결실을 언급하며, 긍정적인 부의 흐름을 완성하기 위해 당장 오늘부터 실천해야 할 습관을 따뜻하게 조언하십시오. (마크다운 강조 기호 없이 유려한 산문 형태로 900자 이상 작성)
+
+

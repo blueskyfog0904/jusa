@@ -1,0 +1,13 @@
+{
+  "subject": "Role: UI/Print Specialist - 페이지 템플릿 및 스타일 정비",
+  "description": "챕터/TOC/표지/커버 컴포넌트의 여백, 타이포, 구분선, A5 비율을 표준화해 샘플 느낌의 레이아웃 정합성 확보",
+  "status": "completed",
+  "owner": "worker-3",
+  "requires_code_change": true,
+  "id": "3",
+  "depends_on": [],
+  "version": 2,
+  "created_at": "2026-02-21T08:15:10.146Z",
+  "result": "`ChapterContentPage` 스타일/레이아웃 개선: A5 px 상수 기반 레이아웃 재정렬, 헤더를 1페이지에만 출력, 본문 타이포/간격 조정 및 섹션 메타 데이터 반영. reportShellStyles는 A5 규격 상수 정리됨.",
+  "workdir": "/Users/mac/Documents/project/saju/web"
+}

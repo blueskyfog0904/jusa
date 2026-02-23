@@ -1,0 +1,10 @@
+{
+  "subject": "designer - 표지/챕터 헤더 정보 가시성 정책 반영",
+  "description": "header(챕터번호/챕터제목/소주제) 배치 기준을 UI 정책으로 정리하고 목차 제외 페이지 처리 규칙 정의",
+  "status": "pending",
+  "requires_code_change": true,
+  "id": "12",
+  "depends_on": [],
+  "version": 1,
+  "created_at": "2026-02-23T04:50:36.453Z"
+}

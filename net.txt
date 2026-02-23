@@ -1,0 +1,9 @@
+[POST] http://127.0.0.1:3500/api/analyze => [200] OK
+[GET] http://127.0.0.1:3500/api/admin/settings?category=report => [200] OK
+[GET] http://127.0.0.1:3500/api/admin/settings?category=report => [200] OK
+[GET] http://127.0.0.1:3500/api/admin/settings?category=report => [200] OK
+[POST] http://127.0.0.1:3500/api/daewoon => [200] OK
+[GET] http://127.0.0.1:3500/api/admin/settings?category=report => [200] OK
+[GET] http://127.0.0.1:3500/api/admin/settings?category=report => [200] OK
+[GET] http://127.0.0.1:3500/api/admin/settings?category=report => [200] OK
+[POST] http://127.0.0.1:3500/api/daewoon => [200] OK

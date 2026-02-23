@@ -1,0 +1,10 @@
+{
+  "subject": "QA Verification",
+  "description": "Run automated comparisons and produce before/after metrics with scripts; verify first-page font and page count alignment.",
+  "status": "in_progress",
+  "id": "10",
+  "depends_on": [],
+  "version": 2,
+  "created_at": "2026-02-21T16:10:17.129Z",
+  "owner": "leader"
+}

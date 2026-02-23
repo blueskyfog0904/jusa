@@ -1,0 +1,13 @@
+{
+  "worker": "worker-1",
+  "messages": [
+    {
+      "message_id": "c7434107-c753-4169-81ff-89efe0094744",
+      "from_worker": "leader-fixed",
+      "to_worker": "worker-1",
+      "body": "역할: Architect. 맡은 일: 샘플 PDF(첨부 파일) 페이지 구성/타이포/구조 분석 후 목표(사이즈 148x210, 섹션 순서, 챕터 표지/본문 패턴) 정리해서 리포트.",
+      "created_at": "2026-02-21T08:07:35.476Z",
+      "delivered_at": "2026-02-21T08:08:00.235Z"
+    }
+  ]
+}

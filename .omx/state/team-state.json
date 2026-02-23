@@ -1,0 +1,17 @@
+{
+  "active": false,
+  "mode": "team",
+  "iteration": 5,
+  "max_iterations": 50,
+  "current_phase": "team-exec",
+  "task_description": "Improve report PDF to match sample layout",
+  "started_at": "2026-02-21T08:07:27.877Z",
+  "tmux_pane_id": "%49",
+  "tmux_pane_set_at": "2026-02-21T08:07:27.877Z",
+  "linked_ralph": false,
+  "team_name": "improve-report-pdf-to-match-sa",
+  "agent_count": 5,
+  "agent_types": "executor",
+  "last_turn_at": "2026-02-21T13:58:57.115Z",
+  "completed_at": "2026-02-23T01:20:46.882Z"
+}

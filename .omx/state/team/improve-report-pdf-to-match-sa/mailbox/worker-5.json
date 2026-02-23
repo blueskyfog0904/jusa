@@ -1,0 +1,13 @@
+{
+  "worker": "worker-5",
+  "messages": [
+    {
+      "message_id": "5417bff2-9a12-467c-bf75-e11097b7c8e6",
+      "from_worker": "leader-fixed",
+      "to_worker": "worker-5",
+      "body": "역할: QA/검증. 샘플 대비 핵심 지표(페이지 수/사이즈/헤더 형식/줄바꿈/오차 포인트) 체크 플랜 수립 및 간단 테스트 체크리스트 작성.",
+      "created_at": "2026-02-21T08:07:42.736Z",
+      "delivered_at": "2026-02-21T08:07:58.949Z"
+    }
+  ]
+}

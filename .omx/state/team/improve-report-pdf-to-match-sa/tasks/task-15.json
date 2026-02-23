@@ -1,0 +1,10 @@
+{
+  "subject": "style-reviewer - 스타일/레포트 페이지 포맷 검토",
+  "description": "챕터 헤더, 페이지 여백, A4 기준이 UI/출력에서 일관되게 반영되는지 점검",
+  "status": "pending",
+  "requires_code_change": true,
+  "id": "15",
+  "depends_on": [],
+  "version": 1,
+  "created_at": "2026-02-23T04:50:44.087Z"
+}

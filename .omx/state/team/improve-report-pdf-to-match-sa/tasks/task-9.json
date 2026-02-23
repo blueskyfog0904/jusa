@@ -1,0 +1,10 @@
+{
+  "subject": "Render Pipeline Reliability",
+  "description": "Improve PDF generation pipeline to reliably keep vector text and avoid image-only fallback, with robust fallback and recovery.",
+  "status": "in_progress",
+  "id": "9",
+  "depends_on": [],
+  "version": 2,
+  "created_at": "2026-02-21T16:10:15.415Z",
+  "owner": "leader"
+}

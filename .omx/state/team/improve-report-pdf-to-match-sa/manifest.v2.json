@@ -1,0 +1,64 @@
+{
+  "schema_version": 2,
+  "name": "improve-report-pdf-to-match-sa",
+  "task": "Improve report PDF to match sample layout",
+  "leader": {
+    "session_id": "omx-1771660188450-fnfd7g",
+    "worker_id": "leader-fixed",
+    "role": "coordinator"
+  },
+  "policy": {
+    "display_mode": "split_pane",
+    "delegation_only": false,
+    "plan_approval_required": false,
+    "nested_teams_allowed": false,
+    "one_team_per_leader_session": true,
+    "cleanup_requires_all_workers_inactive": true
+  },
+  "permissions_snapshot": {
+    "approval_mode": "unknown",
+    "sandbox_mode": "unknown",
+    "network_access": true
+  },
+  "tmux_session": "4:0",
+  "worker_count": 5,
+  "workers": [
+    {
+      "name": "worker-1",
+      "index": 1,
+      "role": "executor",
+      "assigned_tasks": [],
+      "pane_id": "%62"
+    },
+    {
+      "name": "worker-2",
+      "index": 2,
+      "role": "executor",
+      "assigned_tasks": [],
+      "pane_id": "%63"
+    },
+    {
+      "name": "worker-3",
+      "index": 3,
+      "role": "executor",
+      "assigned_tasks": [],
+      "pane_id": "%64"
+    },
+    {
+      "name": "worker-4",
+      "index": 4,
+      "role": "executor",
+      "assigned_tasks": [],
+      "pane_id": "%65"
+    },
+    {
+      "name": "worker-5",
+      "index": 5,
+      "role": "executor",
+      "assigned_tasks": [],
+      "pane_id": "%66"
+    }
+  ],
+  "next_task_id": 19,
+  "created_at": "2026-02-21T08:07:18.875Z"
+}

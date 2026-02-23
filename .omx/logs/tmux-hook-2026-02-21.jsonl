@@ -1,0 +1,6 @@
+{"timestamp":"2026-02-21T08:10:15.329Z","type":"team_leader_nudge","team":"improve-report-pdf-to-match-sa","tmux_target":"4:0","reason":"stale_leader_with_messages","pane_count":7,"leader_stale":true,"message_count":8}
+{"timestamp":"2026-02-21T08:14:45.654Z","type":"all_workers_idle_notification","team":"improve-report-pdf-to-match-sa","tmux_target":"4:0","worker":"worker-1","worker_count":5}
+{"timestamp":"2026-02-21T08:21:48.310Z","type":"team_leader_nudge","team":"improve-report-pdf-to-match-sa","tmux_target":"4:0","reason":"stale_leader_with_messages","pane_count":7,"leader_stale":true,"message_count":11}
+{"timestamp":"2026-02-21T13:22:59.218Z","type":"team_leader_nudge","team":"improve-report-pdf-to-match-sa","tmux_target":"4:0","reason":"stale_leader_panes_alive","pane_count":7,"leader_stale":true,"message_count":11}
+{"timestamp":"2026-02-21T13:58:57.117Z","type":"tmux_hook","mode":"team","reason":"loop_guard_input_marker","turn_id":"019c805e-24bc-7ab1-9076-9ac856562b64","thread_id":"019c7f2d-1bb3-71f2-b190-96c438a9295e","target":{"type":"pane","value":"%5"},"dry_run":false,"sent":false,"event":"injection_skipped"}
+{"timestamp":"2026-02-21T13:58:57.118Z","type":"team_leader_nudge","team":"improve-report-pdf-to-match-sa","tmux_target":"4:0","reason":"stale_leader_panes_alive","pane_count":7,"leader_stale":true,"message_count":11}

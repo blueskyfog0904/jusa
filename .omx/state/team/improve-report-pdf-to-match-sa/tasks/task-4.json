@@ -1,0 +1,13 @@
+{
+  "subject": "Role: PDF Pipeline - 캡처/렌더 파이프라인 강화",
+  "description": "generatePdfFromElement 및 캡처 로직 개선(폰트로드 대기, 페이지 분할, margin/scale 안정화)으로 깨짐·잘림·줄바꿈 편차 축소",
+  "status": "completed",
+  "owner": "worker-4",
+  "requires_code_change": true,
+  "id": "4",
+  "depends_on": [],
+  "version": 2,
+  "created_at": "2026-02-21T08:15:14.538Z",
+  "result": "`generatePdfFromElement` 파이프라인 강화: 폰트 로드 대기, 이미지 디코딩 대기, html2canvas 옵션 정제(onclone 정적화), 페이지별 캡처 후 A5 슬라이스 분할 로직 적용으로 페이지 깨짐/잘림 완화.",
+  "workdir": "/Users/mac/Documents/project/saju/web"
+}

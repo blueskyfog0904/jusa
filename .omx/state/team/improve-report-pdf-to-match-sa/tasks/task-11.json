@@ -1,0 +1,10 @@
+{
+  "subject": "analyst - AI API latency 분석 및 단일모드 최적화",
+  "description": "현재 단일모드/다중모드 호출 구조에서 병목과 실시간 응답 시간 3-5분 구간 원인 분석 및 개선안 수립",
+  "status": "pending",
+  "requires_code_change": false,
+  "id": "11",
+  "depends_on": [],
+  "version": 1,
+  "created_at": "2026-02-23T04:50:34.504Z"
+}

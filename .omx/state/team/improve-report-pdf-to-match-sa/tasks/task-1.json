@@ -1,0 +1,13 @@
+{
+  "subject": "Role: Architect - PDF 스타일 요구사항 정렬",
+  "description": "샘플 PDF 텍스트 구조와 현재 컴포넌트/스타일 차이점 매핑, 보고서 페이지 시퀀스(표지-소개-목차-기초표-오행-십신-파트 커버/본문) 정의 및 변경 우선순위 제시",
+  "status": "completed",
+  "owner": "worker-1",
+  "requires_code_change": false,
+  "id": "1",
+  "depends_on": [],
+  "version": 2,
+  "created_at": "2026-02-21T08:15:06.491Z",
+  "result": "분석 결과: A5 기준(148x210mm) 페이지 구조를 샘플과 동일한 순서로 재확인했습니다. chapter-coverage 흐름(표지/목차/파트 커버/본문, 본문1페이지 헤더1회 노출)을 기준으로 구성 우선순위를 확정.",
+  "workdir": "/Users/mac/Documents/project/saju/web"
+}

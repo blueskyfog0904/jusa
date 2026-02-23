@@ -1,0 +1,47 @@
+{
+  "name": "improve-report-pdf-to-match-sa",
+  "task": "Improve report PDF to match sample layout",
+  "agent_type": "executor",
+  "worker_count": 5,
+  "max_workers": 20,
+  "workers": [
+    {
+      "name": "worker-1",
+      "index": 1,
+      "role": "executor",
+      "assigned_tasks": [],
+      "pane_id": "%62"
+    },
+    {
+      "name": "worker-2",
+      "index": 2,
+      "role": "executor",
+      "assigned_tasks": [],
+      "pane_id": "%63"
+    },
+    {
+      "name": "worker-3",
+      "index": 3,
+      "role": "executor",
+      "assigned_tasks": [],
+      "pane_id": "%64"
+    },
+    {
+      "name": "worker-4",
+      "index": 4,
+      "role": "executor",
+      "assigned_tasks": [],
+      "pane_id": "%65"
+    },
+    {
+      "name": "worker-5",
+      "index": 5,
+      "role": "executor",
+      "assigned_tasks": [],
+      "pane_id": "%66"
+    }
+  ],
+  "created_at": "2026-02-21T08:07:18.875Z",
+  "tmux_session": "4:0",
+  "next_task_id": 19
+}
