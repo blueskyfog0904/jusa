@@ -1,32 +1,46 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { Loader2, Save, ArrowLeft, RefreshCw, CheckCircle, AlertTriangle, Copy } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Loader2, Save, ArrowLeft, RefreshCw, CheckCircle, AlertTriangle } from 'lucide-react';
 import Link from 'next/link';
+import ReportEditorResizableLayout from '@/components/admin/ReportEditorResizableLayout';
+import {
+    readReportEditorLayoutPrefs,
+    writeReportEditorLayoutPrefs,
+} from '@/lib/admin/reportEditorLayout';
+
+interface ReportUser {
+    name?: string;
+    birth_date?: string;
+    gender?: string;
+}
+
+interface UserReport {
+    id: string;
+    created_at: string;
+    type?: string;
+    users?: ReportUser;
+    analysis_result: unknown;
+}
 
 export default function ReportEditorPage({ params }: { params: { id: string } }) {
-    const router = useRouter();
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
-    const [report, setReport] = useState<any>(null);
+    const [report, setReport] = useState<UserReport | null>(null);
     const [jsonContent, setJsonContent] = useState('');
     const [error, setError] = useState<string | null>(null);
     const [jsonError, setJsonError] = useState<string | null>(null);
     const [successMessage, setSuccessMessage] = useState<string | null>(null);
+    const [leftPaneWidth, setLeftPaneWidth] = useState<number>(() => readReportEditorLayoutPrefs().leftPaneWidth);
 
-    useEffect(() => {
-        fetchReport();
-    }, [params.id]);
-
-    const fetchReport = async () => {
+    const fetchReport = useCallback(async () => {
         setLoading(true);
         try {
             const res = await fetch(`/api/admin/user-reports/${params.id}`);
             const result = await res.json();
             
             if (result.success) {
-                setReport(result.data);
+                setReport(result.data as UserReport);
                 // Prettify JSON by default
                 const jsonStr = JSON.stringify(result.data.analysis_result, null, 2);
                 setJsonContent(jsonStr);
@@ -39,7 +53,15 @@ export default function ReportEditorPage({ params }: { params: { id: string } })
         } finally {
             setLoading(false);
         }
-    };
+    }, [params.id]);
+
+    useEffect(() => {
+        fetchReport();
+    }, [fetchReport]);
+
+    useEffect(() => {
+        writeReportEditorLayoutPrefs({ leftPaneWidth });
+    }, [leftPaneWidth]);
 
     const handleJsonChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
         const val = e.target.value;
@@ -49,8 +71,8 @@ export default function ReportEditorPage({ params }: { params: { id: string } })
         try {
             JSON.parse(val);
             setJsonError(null);
-        } catch (e: any) {
-            setJsonError(e.message);
+        } catch (e) {
+            setJsonError(e instanceof Error ? e.message : 'Invalid JSON');
         }
     };
 
@@ -59,7 +81,7 @@ export default function ReportEditorPage({ params }: { params: { id: string } })
             const parsed = JSON.parse(jsonContent);
             setJsonContent(JSON.stringify(parsed, null, 2));
             setJsonError(null);
-        } catch (e) {
+        } catch {
             // Can't format invalid JSON
         }
     };
@@ -165,72 +187,76 @@ export default function ReportEditorPage({ params }: { params: { id: string } })
             )}
 
             {/* Editor Container */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[calc(100vh-250px)]">
-                {/* Left: Info Panel */}
-                <div className="lg:col-span-1 space-y-6">
-                    <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
-                        <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-                             사용자 정보
-                        </h3>
-                        <div className="space-y-3 text-sm text-gray-400">
-                             <div className="flex justify-between">
-                                 <span>이름</span>
-                                 <span className="text-white">{report.users?.name}</span>
-                             </div>
-                             <div className="flex justify-between">
-                                 <span>성별</span>
-                                 <span className="text-white">{report.users?.gender === 'male' ? '남성' : '여성'}</span>
-                             </div>
-                             <div className="flex justify-between">
-                                 <span>생년월일</span>
-                                 <span className="text-white">{report.users?.birth_date}</span>
-                             </div>
-                             <div className="flex justify-between">
-                                 <span>생성일</span>
-                                 <span className="text-white">{new Date(report.created_at).toLocaleString()}</span>
-                             </div>
-                             <div className="flex justify-between">
-                                 <span>리포트 ID</span>
-                                 <span className="text-gray-500 font-mono text-xs">{report.id}</span>
-                             </div>
+            <ReportEditorResizableLayout
+                className="h-auto lg:h-[calc(100vh-250px)]"
+                leftPaneWidth={leftPaneWidth}
+                onLeftPaneWidthChange={setLeftPaneWidth}
+                left={(
+                    <div className="space-y-6">
+                        <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
+                            <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+                                사용자 정보
+                            </h3>
+                            <div className="space-y-3 text-sm text-gray-400">
+                                <div className="flex justify-between">
+                                    <span>이름</span>
+                                    <span className="text-white">{report.users?.name}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span>성별</span>
+                                    <span className="text-white">{report.users?.gender === 'male' ? '남성' : '여성'}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span>생년월일</span>
+                                    <span className="text-white">{report.users?.birth_date}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span>생성일</span>
+                                    <span className="text-white">{new Date(report.created_at).toLocaleString()}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span>리포트 ID</span>
+                                    <span className="text-gray-500 font-mono text-xs">{report.id}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
+                            <h3 className="text-lg font-semibold text-white mb-4">도움말</h3>
+                            <ul className="text-sm text-gray-400 space-y-2 list-disc list-inside">
+                                <li>JSON 형식이 깨지지 않도록 주의하세요.</li>
+                                <li>특정 챕터의 내용이 짤렸다면, 해당 부분의 텍스트를 직접 채워넣거나 수정할 수 있습니다.</li>
+                                <li><span className="text-amber-500">Format</span> 버튼을 누르면 코드가 보기 좋게 정렬됩니다.</li>
+                                <li>저장 즉시 사용자에게 반영됩니다.</li>
+                            </ul>
                         </div>
                     </div>
-
-                    <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
-                        <h3 className="text-lg font-semibold text-white mb-4">도움말</h3>
-                        <ul className="text-sm text-gray-400 space-y-2 list-disc list-inside">
-                            <li>JSON 형식이 깨지지 않도록 주의하세요.</li>
-                            <li>특정 챕터의 내용이 짤렸다면, 해당 부분의 텍스트를 직접 채워넣거나 수정할 수 있습니다.</li>
-                            <li><span className="text-amber-500">Format</span> 버튼을 누르면 코드가 보기 좋게 정렬됩니다.</li>
-                            <li>저장 즉시 사용자에게 반영됩니다.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                {/* Right: Editor */}
-                <div className="lg:col-span-2 flex flex-col bg-gray-900 border border-gray-800 rounded-xl overflow-hidden relative">
-                    <div className="bg-gray-800 px-4 py-2 border-b border-gray-700 flex justify-between items-center">
-                        <span className="text-xs text-gray-400 font-mono">analysis_result (JSON)</span>
+                )}
+                right={(
+                    <div className="h-[calc(100vh-250px)] lg:h-full flex flex-col bg-gray-900 border border-gray-800 rounded-xl overflow-hidden relative">
+                        <div className="bg-gray-800 px-4 py-2 border-b border-gray-700 flex justify-between items-center">
+                            <span className="text-xs text-gray-400 font-mono">analysis_result (JSON)</span>
+                            {jsonError && (
+                                <span className="text-xs text-red-400 flex items-center gap-1 font-bold">
+                                    <AlertTriangle size={12} />
+                                    Invalid JSON
+                                </span>
+                            )}
+                        </div>
+                        <textarea
+                            value={jsonContent}
+                            onChange={handleJsonChange}
+                            className={`flex-1 w-full bg-[#1e1e1e] text-gray-200 font-mono text-sm p-4 resize-none focus:outline-none ${jsonError ? 'border-2 border-red-500/50' : ''}`}
+                            spellCheck={false}
+                        />
                         {jsonError && (
-                            <span className="text-xs text-red-400 flex items-center gap-1 font-bold">
-                                <AlertTriangle size={12} />
-                                Invalid JSON
-                            </span>
+                            <div className="absolute bottom-0 left-0 right-0 bg-red-900/90 text-red-200 text-xs p-2 border-t border-red-800 backdrop-blur-sm">
+                                Error: {jsonError}
+                            </div>
                         )}
                     </div>
-                    <textarea 
-                        value={jsonContent}
-                        onChange={handleJsonChange}
-                        className={`flex-1 w-full bg-[#1e1e1e] text-gray-200 font-mono text-sm p-4 resize-none focus:outline-none ${jsonError ? 'border-2 border-red-500/50' : ''}`}
-                        spellCheck={false}
-                    />
-                     {jsonError && (
-                         <div className="absolute bottom-0 left-0 right-0 bg-red-900/90 text-red-200 text-xs p-2 border-t border-red-800 backdrop-blur-sm">
-                             Error: {jsonError}
-                         </div>
-                     )}
-                </div>
-            </div>
+                )}
+            />
         </div>
     );
 }
