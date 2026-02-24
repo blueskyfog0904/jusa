@@ -1,112 +1,170 @@
 'use client';
 
-import React, { useState } from 'react';
-import Link from 'next/link';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, Database, MessageSquare, ChevronLeft, Settings, Cpu, FileText, Eye, Users } from 'lucide-react';
+import {
+  Cpu,
+  Database,
+  Eye,
+  FileText,
+  LayoutDashboard,
+  MessageSquare,
+  type LucideIcon,
+  Users,
+} from 'lucide-react';
+
+import AdminSidebarNav from '@/components/admin/AdminSidebarNav';
+import AdminTopbar from '@/components/admin/AdminTopbar';
+import SidebarResizeHandle from '@/components/admin/SidebarResizeHandle';
+import {
+  DEFAULT_ADMIN_UI_PREFERENCES,
+  readAdminUiPreferences,
+  writeAdminUiPreferences,
+} from '@/lib/admin/uiPreferences';
 
 interface AdminLayoutProps {
-    children: React.ReactNode;
+  children: React.ReactNode;
+}
+
+export type AdminMenuItem = {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+};
+
+export const ADMIN_MENU_ITEMS: AdminMenuItem[] = [
+  { href: '/admin', label: '대시보드', icon: LayoutDashboard },
+  { href: '/admin/user-reports', label: '사용자 리포트 관리', icon: Users },
+  { href: '/admin/manse', label: '만세력 관리', icon: Database },
+  { href: '/admin/prompts', label: '프롬프트 관리', icon: MessageSquare },
+  { href: '/admin/prompt-preview', label: '프롬프트 미리보기', icon: Eye },
+  { href: '/admin/reports', label: '보고서 설정', icon: FileText },
+  { href: '/admin/api-settings', label: 'API 설정', icon: Cpu },
+];
+
+const SIDEBAR_MIN_WIDTH = 220;
+const SIDEBAR_MAX_WIDTH = 420;
+const SIDEBAR_COLLAPSED_WIDTH = 72;
+
+export function clampSidebarWidth(width: number, min = SIDEBAR_MIN_WIDTH, max = SIDEBAR_MAX_WIDTH) {
+  return Math.min(max, Math.max(min, width));
 }
 
 export default function AdminLayout({ children }: AdminLayoutProps) {
-    const pathname = usePathname();
-    const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const pathname = usePathname();
+  const [sidebarWidth, setSidebarWidth] = useState(DEFAULT_ADMIN_UI_PREFERENCES.sidebarWidth);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(DEFAULT_ADMIN_UI_PREFERENCES.sidebarCollapsed);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [hydratedPreferences, setHydratedPreferences] = useState(false);
 
-    const menuItems = [
-        { href: '/admin', label: '대시보드', icon: LayoutDashboard },
-        { href: '/admin/user-reports', label: '사용자 리포트 관리', icon: Users },
-        { href: '/admin/manse', label: '만세력 관리', icon: Database },
-        { href: '/admin/prompts', label: '프롬프트 관리', icon: MessageSquare },
-        { href: '/admin/prompt-preview', label: '프롬프트 미리보기', icon: Eye },
-        { href: '/admin/reports', label: '보고서 설정', icon: FileText },
-        { href: '/admin/api-settings', label: 'API 설정', icon: Cpu },
-    ];
+  useEffect(() => {
+    const preferences = readAdminUiPreferences();
 
-    return (
-        <div className="min-h-screen bg-gray-950 flex">
-            {/* Sidebar */}
-            <aside 
-                className={`bg-gray-900 border-r border-gray-800 transition-all duration-300 ${
-                    sidebarCollapsed ? 'w-16' : 'w-64'
-                }`}
-            >
-                {/* Logo */}
-                <div className="h-16 flex items-center justify-between px-4 border-b border-gray-800">
-                    {!sidebarCollapsed && (
-                        <div className="flex items-center gap-2">
-                            <Settings className="text-amber-400" size={24} />
-                            <span className="text-lg font-bold gold-text">관리자</span>
-                        </div>
-                    )}
-                    <button
-                        onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-                        className="p-2 rounded-lg hover:bg-gray-800 text-gray-400 transition-colors"
-                    >
-                        <ChevronLeft 
-                            size={20} 
-                            className={`transform transition-transform ${sidebarCollapsed ? 'rotate-180' : ''}`}
-                        />
-                    </button>
-                </div>
+    const frameId = window.requestAnimationFrame(() => {
+      setSidebarWidth(clampSidebarWidth(preferences.sidebarWidth));
+      setSidebarCollapsed(preferences.sidebarCollapsed);
+      setHydratedPreferences(true);
+    });
 
-                {/* Navigation */}
-                <nav className="p-2 space-y-1">
-                    {menuItems.map((item) => {
-                        const isActive = pathname === item.href || 
-                            (item.href !== '/admin' && pathname?.startsWith(item.href));
-                        const Icon = item.icon;
+    return () => {
+      window.cancelAnimationFrame(frameId);
+    };
+  }, []);
 
-                        return (
-                            <Link
-                                key={item.href}
-                                href={item.href}
-                                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all ${
-                                    isActive 
-                                        ? 'bg-amber-500/20 text-amber-400' 
-                                        : 'text-gray-400 hover:bg-gray-800 hover:text-gray-200'
-                                }`}
-                            >
-                                <Icon size={20} />
-                                {!sidebarCollapsed && (
-                                    <span className="font-medium">{item.label}</span>
-                                )}
-                            </Link>
-                        );
-                    })}
-                </nav>
+  useEffect(() => {
+    const frameId = window.requestAnimationFrame(() => {
+      setMobileMenuOpen(false);
+    });
 
-                {/* Back to Main */}
-                <div className="absolute bottom-0 left-0 right-0 p-2 border-t border-gray-800">
-                    <Link
-                        href="/"
-                        className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-500 hover:bg-gray-800 hover:text-gray-300 transition-all ${
-                            sidebarCollapsed ? 'justify-center' : ''
-                        }`}
-                    >
-                        <ChevronLeft size={20} />
-                        {!sidebarCollapsed && <span>메인으로</span>}
-                    </Link>
-                </div>
-            </aside>
+    return () => {
+      window.cancelAnimationFrame(frameId);
+    };
+  }, [pathname]);
 
-            {/* Main Content */}
-            <main className="flex-1 overflow-auto">
-                {/* Header */}
-                <header className="h-16 bg-gray-900/50 border-b border-gray-800 flex items-center px-6">
-                    <h1 className="text-xl font-bold text-white">
-                        {menuItems.find(item => 
-                            pathname === item.href || 
-                            (item.href !== '/admin' && pathname?.startsWith(item.href))
-                        )?.label || '관리자'}
-                    </h1>
-                </header>
+  useEffect(() => {
+    if (!hydratedPreferences) {
+      return;
+    }
 
-                {/* Content */}
-                <div className="p-6">
-                    {children}
-                </div>
-            </main>
+    writeAdminUiPreferences({
+      sidebarWidth: clampSidebarWidth(sidebarWidth),
+      sidebarCollapsed,
+    });
+  }, [hydratedPreferences, sidebarCollapsed, sidebarWidth]);
+
+  const onSidebarResize = useCallback((nextWidth: number) => {
+    setSidebarCollapsed(false);
+    setSidebarWidth(clampSidebarWidth(nextWidth));
+  }, []);
+
+  const onSidebarCollapseToggle = useCallback(() => {
+    setSidebarCollapsed((prev) => !prev);
+  }, []);
+
+  const resolvedSidebarWidth = useMemo(() => {
+    return sidebarCollapsed ? SIDEBAR_COLLAPSED_WIDTH : clampSidebarWidth(sidebarWidth);
+  }, [sidebarCollapsed, sidebarWidth]);
+
+  return (
+    <div className="min-h-screen bg-gray-950 text-gray-100">
+      {mobileMenuOpen && (
+        <button
+          type="button"
+          aria-label="모바일 메뉴 닫기"
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 z-30 bg-black/60 md:hidden"
+        />
+      )}
+
+      <aside
+        className={[
+          'fixed inset-y-0 left-0 z-40 w-72 border-r border-gray-800 bg-gray-900 shadow-xl transition-transform duration-200 md:hidden',
+          mobileMenuOpen ? 'translate-x-0' : '-translate-x-full',
+        ].join(' ')}
+      >
+        <AdminSidebarNav
+          items={ADMIN_MENU_ITEMS}
+          pathname={pathname}
+          collapsed={false}
+          onToggleCollapsed={() => setMobileMenuOpen(false)}
+          toggleAriaLabel="모바일 메뉴 닫기"
+          onNavigate={() => setMobileMenuOpen(false)}
+        />
+      </aside>
+
+      <div className="flex min-h-screen">
+        <aside
+          className="hidden shrink-0 border-r border-gray-800 bg-gray-900 md:block"
+          style={{ width: `${resolvedSidebarWidth}px` }}
+        >
+          <AdminSidebarNav
+            items={ADMIN_MENU_ITEMS}
+            pathname={pathname}
+            collapsed={sidebarCollapsed}
+            onToggleCollapsed={onSidebarCollapseToggle}
+          />
+        </aside>
+
+        <SidebarResizeHandle
+          width={resolvedSidebarWidth}
+          min={SIDEBAR_MIN_WIDTH}
+          max={SIDEBAR_MAX_WIDTH}
+          disabled={sidebarCollapsed}
+          onResize={onSidebarResize}
+        />
+
+        <div className="flex min-w-0 flex-1 flex-col">
+          <AdminTopbar
+            pathname={pathname}
+            items={ADMIN_MENU_ITEMS}
+            onMobileMenuToggle={() => setMobileMenuOpen((prev) => !prev)}
+          />
+
+          <main className="flex-1 overflow-auto">
+            <div className="mx-auto w-full max-w-7xl px-4 py-4 md:px-6 md:py-6">{children}</div>
+          </main>
         </div>
-    );
+      </div>
+    </div>
+  );
 }
