@@ -1,9 +1,17 @@
 {
-  "total_injections": 0,
-  "pane_counts": {},
+  "total_injections": 5,
+  "pane_counts": {
+    "%0": 5
+  },
   "session_counts": {},
-  "recent_keys": {},
-  "last_injection_ts": 0,
+  "recent_keys": {
+    "3d0a9cfd0cf05d23a4d619beafce2a7c138a53f91c1cebad958abaa1a9c44776": 1771912163644,
+    "5dab427f79df512eeb5d6cbcd5140bf63af9338210120da49c3660231fe04a9b": 1771912328866,
+    "1d377c64f9eec330a68888fd55f010afb965457aa08cc497d358427e7a73ba01": 1771912367485,
+    "aa2a1995a903560b22755ee9d769eb9bffbddd8f60f542ab8b4fd9dc351cde70": 1771912413049,
+    "108280ffdd09b447e632e692bc04ae342080828e201e1eb45fafd16d570639fa": 1771912456131
+  },
+  "last_injection_ts": 1771912456131,
   "last_reason": "mode_not_allowed",
-  "last_event_at": "2026-02-23T10:33:36.014Z"
+  "last_event_at": "2026-02-24T08:59:39.738Z"
 }

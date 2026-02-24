@@ -46,6 +46,26 @@ interface TocConfigItem {
     order?: number;
 }
 
+interface SpouseAnalyzeInput {
+    name: string;
+    birthDate: string;
+    birthTime: string | null;
+    gender: 'male' | 'female';
+    timeUnknown: boolean;
+    calendarType: 'solar' | 'lunar';
+    isLeapMonth: boolean;
+}
+
+interface AnalyzeRequestBody {
+    name: string;
+    birthDate: string;
+    gender: 'male' | 'female';
+    birthTime?: string | null;
+    timeUnknown?: boolean;
+    targetYear?: number;
+    spouse?: SpouseAnalyzeInput;
+}
+
 const DEFAULT_PROMPT_MODE: PromptMode = 'single';
 
 const DEFAULT_PROMPT_CONCURRENCY = 5;
@@ -192,13 +212,16 @@ export async function POST(req: NextRequest) {
     console.log('🔮 [API] 사주 심층 분석 요청 시작 (/api/analyze)');
 
     try {
-        const body = await req.json();
-        const { name: inputName, birthDate: inputDate, gender, birthTime: inputTime, timeUnknown, targetYear } = body;
+        const body = (await req.json()) as AnalyzeRequestBody;
+        const { name: inputName, birthDate: inputDate, gender, birthTime: inputTime, timeUnknown, targetYear, spouse } = body;
         
         // Default to current year if not provided, otherwise use user input
         const analysisYear = targetYear || new Date().getFullYear();
 
         console.log(`📥 [INPUT] 이름: ${inputName}, 생년월일: ${inputDate}, 성별: ${gender}, 시간: ${inputTime || '모름'}, 기준연도: ${analysisYear}`);
+        if (spouse) {
+            console.log('👫 [INPUT] 배우자 정보 포함');
+        }
 
         if (!inputName || !inputDate) {
             return NextResponse.json({ error: 'Name and BirthDate are required' }, { status: 400 });
@@ -243,11 +266,61 @@ export async function POST(req: NextRequest) {
         // 2. Advanced Manse Interpreter (Phase 2)
         const interpreter = new ManseInterpreter();
         let interpretedData = await interpreter.interpret(inputName, birthDateObj, gender);
+
+        let spouseSajuResult: ReturnType<ManseManager['calculate']> | null = null;
+        let spouseInterpretedData: Awaited<ReturnType<ManseInterpreter['interpret']>> | null = null;
+        let spouseDateStr: string | null = null;
+        let spouseBirthDateObj: Date | null = null;
+        let spouseInputTime: string | null = null;
+        let spouseIsTimeUnknown = false;
+
+        if (spouse) {
+            // 배우자 생년월일 파싱 (본인 파싱 로직과 동일 스타일)
+            spouseDateStr = spouse.birthDate;
+            if (spouse.birthDate.includes('T')) {
+                const spouseUtcDate = new Date(spouse.birthDate);
+                const spouseLocalYear = spouseUtcDate.getFullYear();
+                const spouseLocalMonth = String(spouseUtcDate.getMonth() + 1).padStart(2, '0');
+                const spouseLocalDay = String(spouseUtcDate.getDate()).padStart(2, '0');
+                spouseDateStr = `${spouseLocalYear}-${spouseLocalMonth}-${spouseLocalDay}`;
+                console.log(`📅 [DEBUG] 배우자 UTC→로컬 날짜 변환: ${spouse.birthDate} → ${spouseDateStr}`);
+            }
+
+            spouseInputTime = spouse.birthTime;
+            spouseIsTimeUnknown = spouse.timeUnknown || !spouse.birthTime;
+            let spouseTimeStr = (spouse.birthTime && !spouseIsTimeUnknown) ? spouse.birthTime : '12:00';
+
+            // HH:MM:SS -> HH:MM 정규화
+            if (spouseTimeStr.split(':').length > 2) {
+                spouseTimeStr = spouseTimeStr.split(':').slice(0, 2).join(':');
+            }
+
+            const spouseFullDateTimeStr = `${spouseDateStr}T${spouseTimeStr}:00`;
+            console.log(`📅 [DEBUG] 배우자 파싱 날짜: ${spouseFullDateTimeStr}`);
+            spouseBirthDateObj = new Date(spouseFullDateTimeStr);
+
+            if (isNaN(spouseBirthDateObj.getTime())) {
+                console.error(`❌ [ERROR] Invalid spouse date constructed: ${spouseFullDateTimeStr}`);
+                return NextResponse.json({ error: `Invalid spouse date: ${spouseFullDateTimeStr}` }, { status: 400 });
+            }
+
+            spouseSajuResult = manager.calculate(spouseBirthDateObj, spouse.gender);
+            spouseSajuResult.timeUnknown = spouseIsTimeUnknown;
+            spouseInterpretedData = await interpreter.interpret(
+                spouse.name,
+                spouseBirthDateObj,
+                spouse.gender,
+                spouseIsTimeUnknown
+            );
+        }
         
         // 2.1 출력 모드 설정 확인 (Full or Data-only)
         const outputMode = await getAdminSetting<string>('manse_output_mode', 'full');
         if (outputMode === 'data_only') {
             interpretedData = stripInterpretations(interpretedData);
+            if (spouseInterpretedData) {
+                spouseInterpretedData = stripInterpretations(spouseInterpretedData);
+            }
         }
 
         // 3. Database Operations
@@ -345,6 +418,19 @@ export async function POST(req: NextRequest) {
         // 5. Construct Expanded Data for Prompt
         const sajuData = {
             saju: sajuResult,
+            spouse: spouseSajuResult ? {
+                saju: spouseSajuResult,
+                interpreted: spouseInterpretedData,
+                metadata: {
+                    name: spouse?.name || '',
+                    gender: spouse?.gender || '',
+                    birthDate: spouseDateStr || spouse?.birthDate || '',
+                    birthTime: spouseInputTime || '',
+                    timeUnknown: spouseIsTimeUnknown,
+                    calendarType: spouse?.calendarType || 'solar',
+                    isLeapMonth: spouse?.isLeapMonth || false,
+                }
+            } : null,
             jijanggan: sajuJijanggan,
             strength: strengthAnalysis,
             luckStars,
@@ -383,6 +469,19 @@ export async function POST(req: NextRequest) {
 
         // Base context for chapter prompts
         const isTimeUnknown = timeUnknown || !inputTime;
+        const spouseContext = spouseSajuResult ? `
+[배우자 사주 원국]${spouseIsTimeUnknown ? ' (시간 미상 - 삼주 분석)' : ''}
+- 이름: ${spouse?.name || '배우자'}
+- 성별: ${spouseSajuResult.gender === 'male' ? '남성' : '여성'}
+- 년주: ${spouseSajuResult.year.gan}${spouseSajuResult.year.ji} (${spouseSajuResult.year.tenGod})
+- 월주: ${spouseSajuResult.month.gan}${spouseSajuResult.month.ji} (${spouseSajuResult.month.tenGod})
+- 일주: ${spouseSajuResult.day.gan}${spouseSajuResult.day.ji} (본원)
+${spouseIsTimeUnknown ? '- 시주: 미상 (출생 시간을 모르므로 시주는 분석에서 제외합니다.)' : `- 시주: ${spouseSajuResult.hour.gan}${spouseSajuResult.hour.ji} (${spouseSajuResult.hour.tenGod})`}
+
+[배우자 심층 해석 데이터]
+${JSON.stringify(spouseInterpretedData, null, 2)}
+` : '';
+
         const baseContext = `
 [분석 기준 연도]
 - ${analysisYear}년 (이 해를 기준으로 월별 운세, 10년 대운 등 시기별 운세를 분석하세요.)
@@ -393,7 +492,7 @@ export async function POST(req: NextRequest) {
 - 일주: ${sajuResult.day.gan}${sajuResult.day.ji} (본원)
 ${isTimeUnknown ? '- 시주: 미상 (출생 시간을 모르므로 시주는 분석에서 제외합니다. 년주, 월주, 일주만으로 삼주 분석을 진행하세요.)' : `- 시주: ${sajuResult.hour.gan}${sajuResult.hour.ji} (${sajuResult.hour.tenGod})`}
 - 성별: ${sajuResult.gender === 'male' ? '남성' : '여성'}
-
+${spouseContext}
 [오행 분포]
 ${JSON.stringify(elements.distribution)}
 

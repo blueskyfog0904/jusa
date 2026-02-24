@@ -1,9 +1,9 @@
 {
-  "pid": 92276,
-  "started_at": "2026-02-23T23:36:09.703Z",
-  "cwd": "/Users/mac/Documents/project/saju/web",
+  "pid": 61784,
+  "started_at": "2026-02-24T08:31:17.640Z",
+  "cwd": "/Users/donald/Documents/project/jusa",
   "notify_script": "/opt/homebrew/lib/node_modules/oh-my-codex/scripts/notify-hook.js",
   "poll_ms": 700,
-  "tracked_files": 0,
-  "seen_turns": 0
+  "tracked_files": 7,
+  "seen_turns": 1
 }
